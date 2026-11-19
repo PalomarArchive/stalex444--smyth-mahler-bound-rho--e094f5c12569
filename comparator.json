@@ -1,0 +1,11 @@
+{
+  "challenge_module": "SmythEntry.Challenge",
+  "solution_module": "SmythEntry.Solution",
+  "theorem_names": [
+    "SmythEntry.nonreciprocal_mahler_bound",
+    "SmythEntry.plastic_cubic_attains",
+    "SmythEntry.compositum_minimum"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

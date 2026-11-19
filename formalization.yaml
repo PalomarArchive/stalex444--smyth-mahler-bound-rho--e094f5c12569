@@ -1,0 +1,103 @@
+version: "v0.4"
+project:
+  name: "Smyth’s sharp nonreciprocal Mahler bound and the minimum in the plastic cubic–quartic compositum"
+  description: >-
+    In every degree, an integer polynomial with nonzero constant coefficient whose reverse
+    differs from both it and its negative has multiplicative Mahler measure at least the
+    plastic number. The cubic x³ − x − 1 attains the bound. In the compositum of its root
+    and a root of x⁴ − x − 1, the least Mahler measure of an algebraic integer other than
+    0 and ±1 equals the plastic number. Each element uses its own minimal polynomial over ℤ.
+  authors: ["Stephanie Alexander"]
+  responsible_maintainers: ["Stephanie Alexander"]
+  license: "MIT"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R06", "11R04"]
+sources:
+  - title: "On the product of the conjugates outside the unit circle of an algebraic integer"
+    authors: ["C. J. Smyth"]
+    id: "https://doi.org/10.1112/blms/3.2.169"
+    type: "article"
+    location: "Bulletin of the London Mathematical Society 3 (1971), 169–175"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Sharp inequality and its attainment by x³ − x − 1."
+  - title: "On the product of the conjugates outside the unit circle of an algebraic number"
+    authors: ["A. Schinzel"]
+    id: "https://doi.org/10.4064/aa-24-4-385-399"
+    type: "article"
+    location: "Acta Arithmetica 24 (1973), 385–399, especially 387–391"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "The argument for the sharp estimate follows the power-series coefficient cases."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean"
+    relationship: "other"
+    note: >-
+      A version of the nonreciprocal inequality appears as a statement with a placeholder
+      in lehmer_mahler_measure_problem.variants.not_reciprocal. This project proves the
+      all-degree bound independently and imports no code from that repository.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-08-31-000004&version=1"
+    relationship: "builds-on"
+    note: "Cubic attainment and the sharp minima at degrees three and four."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1"
+    relationship: "builds-on"
+    note: "The registered slowest-clock repository supplies the compatible Lean modules for the degree-specific Mahler bounds."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-21-000012&version=1"
+    relationship: "builds-on"
+    note: "Field lattice and circle-freeness. The universal bound discharges the explicit Smyth hypothesis."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-17-000004&version=1"
+    relationship: "builds-on"
+    note: "The degree-12 generator minimum supplies the full-field branch of the independent proof."
+  - id: "https://github.com/stalex444/arithmetic-of-time-slowest-clock/tree/49eafbab4af8899b2a66469697bf74683a88ce87"
+    relationship: "builds-on"
+    note: "Pinned source of compatible degree-window proof modules."
+  - id: "https://github.com/stalex444/pdt-integral-generator-heights/tree/c00797c899a74f6ecaaa1305112dd51bf1df0e40"
+    relationship: "builds-on"
+    note: "Pinned source of the compositum and generator-height libraries."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-01-000005&version=2"
+    relationship: "other"
+    note: "Related work on the same field. It computes the exact Mahler measure of ρQ and describes its conjugates."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-09-01-000012&version=1"
+    relationship: "other"
+    note: "Related work locating ρ at degree three in the family xⁿ − x − 1."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-19-000013&version=1"
+    relationship: "other"
+    note: "Related arithmetic classification that isolates ρ and Q by three gauge-coupling windows in bounded polynomial families."
+status:
+  scope: >-
+    The three compared statements are the global inequality, cubic attainment, and the
+    exact field minimum. The classical classification of all extremizers is outside this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex in ChatGPT Work Mode"
+      tool_setup: "Local Lean 4 compiler, pinned Mathlib, and public proof libraries."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Stephanie Alexander commissioned the formalization and its application to her field."
+  spend_usd: "not tracked"
+  notes: "AI agents drafted and revised the proof, wrappers, and public description under the author’s direction."
+fidelity:
+  divergences: >-
+    The statement uses arbitrary integer polynomials with explicit nonzero constant coefficient and two
+    reciprocity tests. The proof replaces unit-disc integration with finite coefficient contractivity.
+    The field minimum also has a separate proof using the previously formalized subfields and generators.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "AI-assisted statement and proof checks. Independent human review is pending."
+alignment:
+  namespace: "SmythEntry"
+  statements:
+    - {source: "Smyth (1971)", lean: "SmythEntry.nonreciprocal_mahler_bound", module: "SmythEntry.Solution", status: "proved"}
+    - {source: "Smyth (1971), sharpness", lean: "SmythEntry.plastic_cubic_attains", module: "SmythEntry.Solution", status: "proved"}
+    - {source: "Application to the cubic–quartic compositum", lean: "SmythEntry.compositum_minimum", module: "SmythEntry.Solution", status: "proved"}

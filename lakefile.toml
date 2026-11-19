@@ -1,0 +1,25 @@
+name = "smyth_mahler"
+defaultTargets = ["SmythEntry.Challenge", "SmythEntry.Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+[[require]]
+name = "integral_generator_heights"
+git = "https://github.com/stalex444/pdt-integral-generator-heights.git"
+rev = "c00797c899a74f6ecaaa1305112dd51bf1df0e40"
+
+[[require]]
+name = "arithmetic_of_time_slowest_clock"
+git = "https://github.com/stalex444/arithmetic-of-time-slowest-clock.git"
+rev = "49eafbab4af8899b2a66469697bf74683a88ce87"
+
+[[lean_lib]]
+name = "Smyth"
+globs = ["Smyth.+"]
+
+[[lean_lib]]
+name = "SmythEntry"
+globs = ["SmythEntry.+"]
