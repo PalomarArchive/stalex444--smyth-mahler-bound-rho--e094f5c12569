@@ -22,13 +22,23 @@ For the fourth theorem, the Mahler measure of a Pisot number’s minimal polynom
 | Entry | Contribution |
 |---|---|
 | [Mahler minima in degrees 2, 3, and 4](https://palomar-registry.org/entry?id=PALOMAR-2026-08-31-000004&version=1) | Cubic attainment and degree-specific lower bounds. |
-| [The slowest settling clock on at most three letters](https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1) | Its source supplies the degree-specific bounds and proves that a Pisot number equals the Mahler measure of its minimal polynomial. |
+| [The slowest settling clock on at most three letters](https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1) | Its fourth registered statement bounds Pisot numbers of degree at most three. We use that bound and its proof that a Pisot number equals the Mahler measure of its minimal polynomial. |
 | [Hermite’s signature theorem and the compositum](https://palomar-registry.org/entry?id=PALOMAR-2026-10-21-000012&version=1) | The subfield lattice, circle-freeness, and the earlier field bound conditional on Smyth’s inequality. |
 | [Integral generators of least Mahler measure](https://palomar-registry.org/entry?id=PALOMAR-2026-11-17-000004&version=1) | The lower bound over elements generating the full field. Here the minimum is taken over all nontrivial algebraic integers, including those in proper subfields. |
 
 The pinned solutions import the compatible degree-window modules from [arithmetic-of-time-slowest-clock](https://github.com/stalex444/arithmetic-of-time-slowest-clock/tree/49eafbab4af8899b2a66469697bf74683a88ce87) and the field modules from [pdt-integral-generator-heights](https://github.com/stalex444/pdt-integral-generator-heights/tree/c00797c899a74f6ecaaa1305112dd51bf1df0e40).
 
-Three related entries study the same constants from other directions.
+### Related clock registrations
+
+The slowest-clock entry above supplies two lemmas for the proof of Siegel’s theorem. Three companion registrations describe the Padovan clock and its geometry.
+
+| Clock registration | Connection to ρ |
+|---|---|
+| [The Arithmetic of Time, version 2](https://palomar-registry.org/entry?id=PALOMAR-2026-08-19-000006&version=2) | Proves chirality for the Padovan substitution and rules out long palindromes in its iterates. This is the companion to the slowest-clock classification. |
+| [Sharp arithmetic separation in chiral Padovan histories](https://palomar-registry.org/entry?id=PALOMAR-2026-09-04-000004&version=1) | Gives quantitative return bounds for the Padovan clock and proves that substitution stages attain the separation bound. |
+| [The least dimension of an inflation-symmetric model set](https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000030&version=1) | The ρ inflation on ℤ[ρ] has minimum physical-space dimension one in the cut-and-project setting. The joint ρQ inflation has minimum dimension five. |
+
+### Other work on ρ and Q
 
 - The earlier compositum entry computes the exact Mahler measure of the product ρQ and identifies its conjugates. [The compositum of the two Mahler minimizers, version 2](https://palomar-registry.org/entry?id=PALOMAR-2026-09-01-000005&version=2)
 - The family-boundary entry places ρ at degree three in the sequence of positive roots of xⁿ − x − 1 for n ≥ 2. [The golden family’s boundary at n = 3](https://palomar-registry.org/entry?id=PALOMAR-2026-09-01-000012&version=1)
