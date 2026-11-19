@@ -1,6 +1,6 @@
 version: "v0.4"
 project:
-  name: "Smyth’s sharp nonreciprocal Mahler bound and the minimum in the plastic cubic–quartic compositum"
+  name: "Smyth’s Theorem in Lean — The Plastic Number ρ as a Sharp Lower Bound for Mahler Measure"
   description: >-
     In every degree, an integer polynomial with nonzero constant coefficient whose reverse
     differs from both it and its negative has multiplicative Mahler measure at least the
