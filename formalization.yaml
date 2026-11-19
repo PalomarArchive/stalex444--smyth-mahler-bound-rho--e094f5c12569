@@ -7,6 +7,7 @@ project:
     plastic number. The cubic x³ − x − 1 attains the bound. In the compositum of its root
     and a root of x⁴ − x − 1, the least Mahler measure of an algebraic integer other than
     0 and ±1 equals the plastic number. Each element uses its own minimal polynomial over ℤ.
+    We also deduce Siegel’s theorem that the plastic number is the smallest Pisot number.
   authors: ["Stephanie Alexander"]
   responsible_maintainers: ["Stephanie Alexander"]
   license: "MIT"
@@ -32,7 +33,18 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: "The argument for the sharp estimate follows the power-series coefficient cases."
+  - title: "Algebraic integers whose conjugates lie in the unit circle"
+    authors: ["C. L. Siegel"]
+    id: "https://doi.org/10.1215/S0012-7094-44-01152-X"
+    type: "article"
+    location: "Duke Mathematical Journal 11 (1944), 597–602"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "The smallest-Pisot theorem, deduced here from Smyth’s bound."
 related_formalizations:
+  - id: "https://github.com/letouzey/hofstadter_g/blob/de2bc29a0b3a7dc1f57baf1131353856ee74ddf7/Siegel.v#L2834"
+    relationship: "other"
+    note: "Pierre Letouzey’s earlier Rocq proof of the smallest-Pisot bound. The Lean proof here follows the route through Smyth."
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean"
     relationship: "other"
     note: >-
@@ -44,7 +56,7 @@ related_formalizations:
     note: "Cubic attainment and the sharp minima at degrees three and four."
   - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1"
     relationship: "builds-on"
-    note: "The registered slowest-clock repository supplies the compatible Lean modules for the degree-specific Mahler bounds."
+    note: "The registered slowest-clock repository supplies the degree-specific bounds and the equality of a Pisot number with the Mahler measure of its minimal polynomial."
   - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-21-000012&version=1"
     relationship: "builds-on"
     note: "Field lattice and circle-freeness. The universal bound discharges the explicit Smyth hypothesis."
@@ -68,8 +80,8 @@ related_formalizations:
     note: "Related arithmetic classification that isolates ρ and Q by three gauge-coupling windows in bounded polynomial families."
 status:
   scope: >-
-    The three compared statements are the global inequality, cubic attainment, and the
-    exact field minimum. The classical classification of all extremizers is outside this development.
+    The four compared statements are the global inequality, cubic attainment, the exact
+    field minimum, and the smallest Pisot number in every degree. The classical classification of all extremizers is outside this development.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -91,6 +103,7 @@ fidelity:
     The statement uses arbitrary integer polynomials with explicit nonzero constant coefficient and two
     reciprocity tests. The proof replaces unit-disc integration with finite coefficient contractivity.
     The field minimum also has a separate proof using the previously formalized subfields and generators.
+    The Pisot corollary uses inversion of conjugates to reduce the reciprocal case to degree at most two.
 review:
   status: "self-assessed"
   reviewers: []
@@ -101,3 +114,4 @@ alignment:
     - {source: "Smyth (1971)", lean: "SmythEntry.nonreciprocal_mahler_bound", module: "SmythEntry.Solution", status: "proved"}
     - {source: "Smyth (1971), sharpness", lean: "SmythEntry.plastic_cubic_attains", module: "SmythEntry.Solution", status: "proved"}
     - {source: "Application to the cubic–quartic compositum", lean: "SmythEntry.compositum_minimum", module: "SmythEntry.Solution", status: "proved"}
+    - {source: "Siegel (1944), via Smyth", lean: "SmythEntry.plastic_is_least_pisot", module: "SmythEntry.Solution", status: "proved"}

@@ -6,7 +6,7 @@ public import Mathlib
 # Smyth’s nonreciprocal Mahler bound and the minimum in ℚ(ρ,Q)
 
 The global bound is the theorem of C. J. Smyth (1971). The field is built by adjoining a root of each polynomial in turn.
-The two hypotheses on the real number pick out the plastic number.
+The real root greater than one of the plastic cubic also attains the least element of the set of all Pisot numbers.
 -/
 
 @[expose] public section
@@ -38,6 +38,13 @@ Each element is measured using its own minimal polynomial over ℤ. -/
 theorem compositum_minimum (r : ℝ) (hr : r ^ 3 = r + 1) (h1 : 1 < r) :
     IsLeast {m : ℝ | ∃ x : K, IsIntegral ℤ x ∧ x ≠ 0 ∧ x ≠ 1 ∧ x ≠ -1 ∧
       ((minpoly ℤ x).map (Int.castRingHom ℂ)).mahlerMeasure = m} r := by
+  sorry
+
+/-- Siegel's theorem. The plastic cubic has a real root which is the least Pisot number. -/
+theorem plastic_is_least_pisot :
+    ∃ ρ : ℝ, ρ ^ 3 = ρ + 1 ∧
+      IsLeast {θ : ℝ | 1 < θ ∧ IsIntegral ℤ θ ∧
+        ∀ z ∈ (minpoly ℚ θ).aroots ℂ, z ≠ (θ : ℂ) → ‖z‖ < 1} ρ := by
   sorry
 
 end SmythEntry

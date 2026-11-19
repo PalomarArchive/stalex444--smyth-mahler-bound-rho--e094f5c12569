@@ -4,22 +4,25 @@ Every nonreciprocal integer polynomial with nonzero constant term has Mahler mea
 
 Our earlier Pisot Dimensional Theory (PDT) Palomar proved a lower bound for the field ℚ(ρ,Q) assuming Smyth’s inequality. Here we prove that inequality in Lean and use it to establish the field result unconditionally. The minimum Mahler measure among the field’s algebraic integers other than 0 and ±1 is exactly ρ.
 
-## The three formal statements
+## The four formal statements
 
 Write M(P) for the multiplicative Mahler measure of an integer polynomial P and P* for the polynomial obtained by reversing its coefficients. Let Q be the real root of x⁴ − x − 1 greater than one.
 
 1. If P(0) ≠ 0 and P* differs from both P and −P, then M(P) ≥ ρ, in every degree.
 2. P(x) = x³ − x − 1 satisfies those conditions and M(P) = ρ.
 3. In the degree-12 field K = ℚ(ρ,Q), the least Mahler measure among the algebraic integers other than 0, 1, and −1 is ρ. Each element is measured by its own minimal polynomial over the integers.
+4. **Siegel’s theorem.** The plastic number ρ is the smallest Pisot number. It is a real algebraic integer greater than one, its other conjugates have modulus strictly less than one, and every Pisot number is at least ρ.
 
 The first theorem formalizes C. J. Smyth’s 1971 bound. The proof builds power series from the roots and establishes the necessary coefficient inequalities by finite sums of squares. The second uses the previously verified cubic measure. For the third, `Smyth.Field.lower_bound_via_smyth` supplies the proof of the hypothesis in statement 18 of the earlier Hermite compositum entry. A second proof uses the field’s four possible generated subfields, the cubic and quartic minima, and the lower bound for integral generators of the full field. The element ρ attains the field minimum. Classifying every polynomial that attains the global minimum is a separate result.
+
+For the fourth theorem, the Mahler measure of a Pisot number’s minimal polynomial equals the number itself. Smyth gives the bound when the polynomial is nonreciprocal. In the reciprocal case, each conjugate inside the unit circle has an inverse outside it. The Pisot number is the only root outside, so the minimal polynomial has degree at most two and the earlier degree bound applies. The proof also verifies that ρ belongs to the Pisot set. Siegel established the classical theorem in 1944, and Pierre Letouzey previously formalized it in Rocq. [Siegel’s paper](https://doi.org/10.1215/S0012-7094-44-01152-X) · [Letouzey’s Rocq proof](https://github.com/letouzey/hofstadter_g/blob/de2bc29a0b3a7dc1f57baf1131353856ee74ddf7/Siegel.v#L2834)
 
 ## Previous Palomar entries
 
 | Entry | Contribution |
 |---|---|
 | [Mahler minima in degrees 2, 3, and 4](https://palomar-registry.org/entry?id=PALOMAR-2026-08-31-000004&version=1) | Cubic attainment and degree-specific lower bounds. |
-| [The slowest settling clock on at most three letters](https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1) | Its registered source includes the compatible Lean modules used here for those degree-specific bounds. |
+| [The slowest settling clock on at most three letters](https://palomar-registry.org/entry?id=PALOMAR-2026-10-18-000019&version=1) | Its source supplies the degree-specific bounds and proves that a Pisot number equals the Mahler measure of its minimal polynomial. |
 | [Hermite’s signature theorem and the compositum](https://palomar-registry.org/entry?id=PALOMAR-2026-10-21-000012&version=1) | The subfield lattice, circle-freeness, and the earlier field bound conditional on Smyth’s inequality. |
 | [Integral generators of least Mahler measure](https://palomar-registry.org/entry?id=PALOMAR-2026-11-17-000004&version=1) | The lower bound over elements generating the full field. Here the minimum is taken over all nontrivial algebraic integers, including those in proper subfields. |
 
@@ -34,8 +37,8 @@ Three related entries study the same constants from other directions.
 ## Verification
 
 On 19 November 2026, a local build at Lean v4.35.0-rc2 completed successfully.
-Comparator matched all three statements, and both the Lean kernel and Nanoda
-accepted the solution. The three proofs use only `propext`, `Classical.choice`,
+Comparator matched all four statements, and both the Lean kernel and Nanoda
+accepted the solution. The four proofs use only `propext`, `Classical.choice`,
 and `Quot.sound`. The local replay ran on macOS without Linux sandbox isolation.
 
 ## Replay
@@ -45,7 +48,7 @@ In this standalone package, use the pinned toolchain and dependencies.
 ```sh
 lake exe cache get
 lake build SmythEntry.Challenge SmythEntry.Solution
-lake comparator --config=comparator.json
+lake env lake comparator --config=comparator.json
 ```
 
-The Challenge imports Mathlib alone. Its three statement placeholders are intentional. Comparator checks the corresponding proved declarations in the Solution, using Lean and Nanoda. Sandboxed Comparator runs require a Linux environment with Bubblewrap. On the project checkout, `python3 palomar/smyth/stage.py /path/to/new-directory` exports this standalone layout from the canonical Lean sources. The exporter performs no network or registry operations.
+The Challenge imports Mathlib alone. Its four statement placeholders are intentional. Comparator checks the corresponding proved declarations in the Solution, using Lean and Nanoda. Sandboxed Comparator runs require a Linux environment with Bubblewrap. On the project checkout, `python3 palomar/smyth/stage.py /path/to/new-directory` exports this standalone layout from the canonical Lean sources. The exporter performs no network or registry operations.

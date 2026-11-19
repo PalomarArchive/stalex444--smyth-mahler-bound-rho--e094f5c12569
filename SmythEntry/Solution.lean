@@ -2,6 +2,7 @@ module
 
 public import Smyth.Field
 public import Smyth.Main
+public import Smyth.Siegel
 
 @[expose] public section
 
@@ -58,5 +59,13 @@ theorem compositum_minimum (r : ℝ) (hr : r ^ 3 = r + 1) (h1 : 1 < r) :
     let a : NumberField.RingOfIntegers HermiteCompositum.Instance.L := ⟨x, hx⟩
     exact hmin ⟨a, fun h => h0 (congrArg Subtype.val h),
       fun h => h1 (congrArg Subtype.val h), fun h => hm (congrArg Subtype.val h), hM⟩
+
+/-- Siegel's theorem. The plastic cubic has a real root which is the least Pisot number. -/
+theorem plastic_is_least_pisot :
+    ∃ ρ : ℝ, ρ ^ 3 = ρ + 1 ∧
+      IsLeast {θ : ℝ | 1 < θ ∧ IsIntegral ℤ θ ∧
+        ∀ z ∈ (minpoly ℚ θ).aroots ℂ, z ≠ (θ : ℂ) → ‖z‖ < 1} ρ :=
+  ⟨RulerSelection.Emb.rhoR, RulerSelection.Emb.rhoR_eq,
+    Smyth.Siegel.isLeast _ RulerSelection.Emb.rhoR_gt_one RulerSelection.Emb.rhoR_eq⟩
 
 end SmythEntry

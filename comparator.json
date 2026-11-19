@@ -4,7 +4,8 @@
   "theorem_names": [
     "SmythEntry.nonreciprocal_mahler_bound",
     "SmythEntry.plastic_cubic_attains",
-    "SmythEntry.compositum_minimum"
+    "SmythEntry.compositum_minimum",
+    "SmythEntry.plastic_is_least_pisot"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
